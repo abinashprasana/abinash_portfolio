@@ -305,6 +305,7 @@ section#contact { padding-bottom: 64px; }
 .sec-head { position: relative; margin-bottom: 48px; }
 .sec-kicker { margin: 0 0 12px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .2em; color: var(--text-dim); }
 .sec-title {
+  word-spacing: .2em;
   margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700;
   font-size: 64px; line-height: 1.04; letter-spacing: -.03em; color: var(--text);
 }
@@ -937,6 +938,19 @@ body.modal-open { overflow: hidden; }
   .hero-photo img { width: 100%; height: auto; aspect-ratio: 1; }
   .about-body, .contact-card { padding: 24px 22px; }
   .exp-card { padding: 22px 22px; }
+  /* nothing readable under 12px on phones */
+  .header-id, .header-nav, .header-meta, #theme-toggle, .header-resume,
+  .sec-kicker, .hero-kicker, .hero-photo p, .abstract-label, .copy-email, .stat-l,
+  .marquee-track, .cm-body .cm-issuer, .cm-body .cm-verify, .fact-card .fc-label,
+  .exp-meta .em-code, .exp-meta .em-date, .exp-meta .em-loc, .exp-card .ec-sub,
+  .pc-head .pc-code, .pc-head .pc-link, .pc-tags span, .skill-card .sc-code, .skill-card .sc-name,
+  .cert-card .cc-code, .cert-card .cc-view, .site-footer, .intro-card .i1, .intro-card .i3,
+  .chip, .contact-links .cl-k, #toast { font-size: 12px; }
+  .pc-head .pc-code { white-space: normal; }
+  .header-bar { padding-left: 10px; padding-right: 10px; gap: 6px; }
+  .header-meta { gap: 6px; }
+  .header-id, .header-meta, #theme-toggle, .header-resume { letter-spacing: 0; }
+  #theme-toggle, .header-resume { padding-left: 8px; padding-right: 8px; }
 }
 
 /* ---------- Reduced transparency ---------- */

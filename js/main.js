@@ -109,46 +109,18 @@
   /* ---------- Certificate modal ---------- */
   var CERTS = [
     {
-      title: 'JPMorgan Chase & Co. Software Engineering Job Simulation',
-      issuer: 'FORAGE · JANUARY 2026',
-      image: 'assets/jpmorgan-cert.png',
-      verify: 'https://www.theforage.com/completion-certificates/Sj7temL583QAYpHXD/E6McHJDKsQYh79moz_Sj7temL583QAYpHXD_696807b3afb60a1158b52c05_1768583777280_completion_certificate.pdf',
-      desc: 'A virtual job simulation developed by JPMorgan Chase that gives hands-on software engineering experience by working with real-world technologies used in industry. Through this simulation, I completed practical tasks involving backend development with tools like Spring Boot, Kafka integration, REST APIs, and database interaction, which strengthened my understanding of building scalable services and enterprise software practices.'
+      title: 'Microsoft Applied Skills: Develop an agent with integrated tools',
+      issuer: 'MICROSOFT · DECEMBER 2026',
+      image: 'assets/microsoft-applied-skills-agent-cert.png',
+      verify: 'https://learn.microsoft.com/api/credentials/share/en-us/AbinashPrasanaSelvanathan-8225/165EF76E069AB335?sharingId=3D7E7FCC601B7753',
+      desc: 'A Microsoft credential earned by passing a hands-on lab assessment on building an AI agent with custom tools in Microsoft Foundry. Earned on 1 December 2026. Credential ID: 165EF76E069AB335.'
     },
     {
-      title: 'IBM Data Science Professional Certificate (V3)',
-      issuer: 'COURSERA · NOVEMBER 2025',
-      image: 'assets/ibm-data-science-cert.png',
-      verify: 'https://www.credly.com/badges/babf18dc-fa2a-4ab4-ad3e-e728752e5098/linked_in_profile',
-      desc: 'An online professional certificate from IBM that covers core data science and machine learning skills used in real industry roles. The program includes training in Python programming, databases and SQL, data visualisation, exploratory data analysis, and machine learning, and it culminates in hands-on projects that apply those techniques end to end.'
-    },
-    {
-      title: 'AWS Cloud Practitioner Essentials',
-      issuer: 'AWS TRAINING & CERTIFICATION · MAY 2026',
-      image: 'assets/aws-cloud-practitioner-cert.png',
-      verify: '',
-      desc: 'A completion certificate from AWS Training and Certification covering foundational cloud computing concepts and core AWS services. The course covers essential areas including cloud architecture, security and compliance, pricing models, storage, compute, and networking on the AWS platform.'
-    },
-    {
-      title: 'Claude Code in Action',
-      issuer: 'ANTHROPIC · MARCH 2026',
-      image: 'assets/claude-code-cert.png',
-      verify: 'https://verify.skilljar.com/c/ng4mrdhdsa4b',
-      desc: 'A certificate of completion from Anthropic for the Claude Code in Action course, which provides hands-on training in using Claude Code as an AI-powered development tool. The course covers practical workflows for building, debugging, and iterating on real software projects using Claude as an intelligent coding assistant.'
-    },
-    {
-      title: "Claude with Google Cloud's Vertex AI",
-      issuer: 'ANTHROPIC · AUGUST 2026',
-      image: 'assets/claude-vertex-ai-cert.png',
-      verify: 'https://verify.skilljar.com/c/9mxtjjxx8wp5',
-      desc: "A certificate of completion from Anthropic for Claude with Google Cloud's Vertex AI, a 66-lesson course on building production applications against Claude models served through Google Cloud's Vertex AI. It covers API access and multi-turn conversation management, prompt engineering with systematic evaluation, tool use and batch processing, retrieval augmented generation including chunking, embeddings, hybrid search and reranking, the Model Context Protocol, and agent workflows built on parallelisation, chaining and routing."
-    },
-    {
-      title: 'SAS Programming 1: Essentials',
-      issuer: 'SAS · CREDLY BADGE',
-      image: 'assets/sas-programming-cert.png',
-      verify: 'https://www.credly.com/badges/bc6d1521-488c-431d-b4ec-1eb6f386e08a/linked_in_profile',
-      desc: 'A verified digital badge issued through Credly by SAS, recognising completion of SAS Programming 1: Essentials. The course covers the fundamentals of the SAS programming language for data access, manipulation, and analysis, building practical skills in writing SAS programs, working with SAS data sets, producing formatted reports, and applying basic statistical procedures within the SAS environment.'
+      title: 'Oracle Cloud Infrastructure Foundations Associate',
+      issuer: 'ORACLE UNIVERSITY · OCTOBER 2026',
+      image: 'assets/oracle-oci-foundations-cert.png',
+      verify: 'https://catalog-education.oracle.com/pls/certview/sharebadge?id=A5053E91F0B0463DC0FC67474B0FD425327F999DA2FE176CA8EA0385651B24A8',
+      desc: 'An Oracle Certified credential from Oracle University, earned by passing the Oracle Cloud Infrastructure Foundations Associate exam. It tests the basics of cloud computing and the core OCI services: compute, storage and networking, identity and access management, security, and pricing and support. The certificate was issued on 22 October 2026 and is valid until 22 October 2028.'
     },
     {
       title: 'SQL (Intermediate)',
@@ -158,18 +130,25 @@
       desc: 'A skill certification from HackerRank awarded for passing the SQL Intermediate assessment. The test evaluates practical knowledge of relational databases and query writing, covering complex joins, aggregations, subqueries, set operations, and working with multiple tables to extract and analyse structured data. Certificate ID: A0A9ACF47083.'
     },
     {
-      title: 'Problem Solving (Intermediate)',
-      issuer: 'HACKERRANK · AUGUST 2026',
-      image: 'assets/problem-solving-intermediate-cert.png',
-      verify: 'https://www.hackerrank.com/certificates/iframe/4f09ce79a291',
-      desc: 'A skill certification from HackerRank awarded for passing the Problem Solving Intermediate assessment. The test covers two competency areas: data structures, including hash maps, stacks, queues, heaps and linked lists, along with maintaining information such as subtrees and node distances; and algorithms, covering optimal solutions, run-time and space complexity analysis, and simple dynamic programming. Certificate ID: 4F09CE79A291.'
+      title: 'IBM Data Science Professional Certificate (V3)',
+      issuer: 'COURSERA · NOVEMBER 2025',
+      image: 'assets/ibm-data-science-cert.png',
+      verify: 'https://www.credly.com/badges/babf18dc-fa2a-4ab4-ad3e-e728752e5098/linked_in_profile',
+      desc: 'An online professional certificate from IBM that covers core data science and machine learning skills used in real industry roles. The program includes training in Python programming, databases and SQL, data visualisation, exploratory data analysis, and machine learning, and it culminates in hands-on projects that apply those techniques end to end.'
     },
     {
-      title: 'Oracle Cloud Infrastructure Foundations Associate',
-      issuer: 'ORACLE UNIVERSITY · OCTOBER 2026',
-      image: 'assets/oracle-oci-foundations-cert.png',
-      verify: 'https://catalog-education.oracle.com/pls/certview/sharebadge?id=A5053E91F0B0463DC0FC67474B0FD425327F999DA2FE176CA8EA0385651B24A8',
-      desc: 'An Oracle Certified credential from Oracle University, earned by passing the Oracle Cloud Infrastructure Foundations Associate exam. It tests the basics of cloud computing and the core OCI services: compute, storage and networking, identity and access management, security, and pricing and support. The certificate was issued on 22 October 2026 and is valid until 22 October 2028.'
+      title: "Claude with Google Cloud's Vertex AI",
+      issuer: 'ANTHROPIC · AUGUST 2026',
+      image: 'assets/claude-vertex-ai-cert.png',
+      verify: 'https://verify.skilljar.com/c/9mxtjjxx8wp5',
+      desc: "A certificate of completion from Anthropic for Claude with Google Cloud's Vertex AI, a 66-lesson course on building production applications against Claude models served through Google Cloud's Vertex AI. It covers API access and multi-turn conversation management, prompt engineering with systematic evaluation, tool use and batch processing, retrieval augmented generation including chunking, embeddings, hybrid search and reranking, the Model Context Protocol, and agent workflows built on parallelisation, chaining and routing."
+    },
+    {
+      title: 'AWS Cloud Practitioner Essentials',
+      issuer: 'AWS TRAINING · COURSE · MAY 2026',
+      image: 'assets/aws-cloud-practitioner-cert.png',
+      verify: '',
+      desc: 'A completion certificate from AWS Training and Certification covering foundational cloud computing concepts and core AWS services. The course covers essential areas including cloud architecture, security and compliance, pricing models, storage, compute, and networking on the AWS platform.'
     }
   ];
 
@@ -986,7 +965,7 @@
   }
 
   /* ---------- Typewriter role line ---------- */
-  var words = ['Data Analyst', 'Data Scientist', 'AI / ML Graduate', 'Python Developer'];
+  var words = ['Graduate Data Analyst', 'AI Engineer'];
   var roleEl = document.getElementById('role-word');
   var word = 0, chr = words[0].length, del = true;
   function tick() {
