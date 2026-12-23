@@ -1,34 +1,30 @@
-> **v2/ — Improved version. Compare with root for reference.**
-
 # Abinash Prasana Selvanathan - Portfolio
 
-This is the personal portfolio website for Abinash Prasana Selvanathan, built with vanilla HTML, CSS, and JavaScript.
+My portfolio website: https://abinashprasana.github.io/abinash_portfolio/
 
-## 🚀 How to Run
+The page is a koi pond. The water deepens as you scroll, the koi earns a gold scale for each project, and at the end one koi becomes a dragon, a crane or a phoenix. They take turns between visits.
 
-**The Easiest Way (No installation needed):**
+It is built with HTML, CSS, JavaScript and WebGL, with no libraries and no build step.
 
-1.  Open the folder containing these files on your computer.
-2.  Double-click **`index.html`**.
-3.  It will open in your default web browser (Chrome, Edge, etc.) and works perfectly!
+## Run it
 
-**(Optional) For Developers:**
+```
+npx serve .
+```
 
-If you have Node.js installed and want a local server:
-1.  Run `npm install`
-2.  Run `npm start`
+Then open the address it prints. Use a local server, because browsers block the animated scene when `index.html` is opened directly as a file.
 
-## 🛠 Project Structure
+## Files
 
--   `index.html`: Main entry point.
--   `css/style.css`: All styling (responsive, dark mode support).
--   `js/data.js`: Project data and configuration.
--   `js/main.js`: Core logic for rendering and interactivity.
--   `assets/`: Images and resume.
+- `index.html`: page structure and text
+- `css/style.css`: colours, layout and patterns
+- `js/scene.js`: water, koi, and the dragon, crane and phoenix
+- `js/ribbon.js`: bends a painting along a moving line
+- `js/emblems.js`: project animations
+- `js/bloom.js`: certificate flowers
+- `js/main.js`: scrolling, themes, menu and certificate window
+- `assets/`: pictures, certificates and resume
 
-## 🎨 Features
+## The original site
 
--   **Dynamic Content**: Projects are loaded from `data.js`.
--   **Theme Switcher**: Light/Dark mode.
--   **Responsive Design**: Works on mobile and desktop.
--   **Animations**: Scroll reveal and typing effect.
+The earlier design is kept complete in `original/`, and its exact state is marked with the git tag `original-site`. It is online at https://abinashprasana.github.io/abinash_portfolio/original/
