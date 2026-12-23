@@ -29,7 +29,7 @@
   function load(kind, done) {
     var K = KINDS[kind]; if (K.ready) return done(); (K.wait = K.wait || []).push(done); if (K.wait.length > 1) return;
     var list = kind === 'lotus' ? ['../lotus-bud', '../lotus-half', '../lotus-open', '../petal'] : K.rings.map(function (r) { return kind + '-' + r[0]; }).concat(kind + '-heart').filter(function (n, i, a) { return a.indexOf(n) === i; }), left = list.length;
-    list.forEach(function (n) { var i = pics[n.replace('../', '')] = new Image(); i.onload = function () { (i.decode ? i.decode().catch(function () {}) : Promise.resolve()).then(function () { if (--left) return; K.ready = true; K.wait.splice(0).forEach(function (f) { f(); }); }); }; i.src = 'assets/petals/' + n + '.webp'; });
+    list.forEach(function (n) { var i = pics[n.replace('../', '')] = new Image(); retry(i); i.onload = function () { (i.decode ? i.decode().catch(function () {}) : Promise.resolve()).then(function () { if (--left) return; K.ready = true; K.wait.splice(0).forEach(function (f) { f(); }); }); }; i.src = 'assets/petals/' + n + '.webp'; });
   }
   /* one flower around 0,0 and 1024 across. t: seconds since it began to open. o.lx, o.ly: lean to the cursor,
      o.wide: opened wider (0 to 1), o.part: petals leaving to the sides (0 to 1) */

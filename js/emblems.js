@@ -145,7 +145,7 @@
   }
   Item.prototype.load = function () {
     if (this.parts) return; var S = this, left = this.scene.files.length;
-    this.parts = this.scene.files.map(function (f) { var i = new Image(); i.decoding = 'async'; i.onload = function () { (i.decode ? i.decode().catch(function () {}) : Promise.resolve()).then(one); }; function one() { if (--left) return; S.ready = true; S.img.after(S.canvas); S.img.classList.add('under'); S.t = moving ? 0 : S.scene.time; S.paint(); if (S.wanted) S.play(); } i.src = 'assets/emblems/' + f + '.webp'; return i; });
+    this.parts = this.scene.files.map(function (f) { var i = new Image(); retry(i); i.decoding = 'async'; i.onload = function () { (i.decode ? i.decode().catch(function () {}) : Promise.resolve()).then(one); }; function one() { if (--left) return; S.ready = true; S.img.after(S.canvas); S.img.classList.add('under'); S.t = moving ? 0 : S.scene.time; S.paint(); if (S.wanted) S.play(); } i.src = 'assets/emblems/' + f + '.webp'; return i; });
   };
   Item.prototype.paint = function () {
     var c = this.canvas, b = this.back || (this.back = document.createElement('canvas')), px = Math.round(Math.min(1120, (c.clientWidth || 280) * Math.min(2, window.devicePixelRatio || 1))), g = b.getContext('2d'), top = c.getContext('2d');

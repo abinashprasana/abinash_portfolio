@@ -1,3 +1,6 @@
+/* a picture that fails to load is asked for again, after 1 second and then 3 */
+window.retry = function (im, giveUp) { var n = 0; im.onerror = function () { if (n++ < 2) setTimeout(function () { im.src = im.src; }, n * 2000 - 1000); else if (giveUp) giveUp(); }; };
+
 /* Bends a flat picture of a creature along a moving spine (WebGL).
    The picture must be straight and horizontal, head at the right. */
 (function () {

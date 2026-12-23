@@ -184,7 +184,7 @@
     S.resize(); S.reset();
     S.tex = {}; var files = { 'koi-body': [1024, 512], 'koi-red-fin': [256, 256], 'koi-tancho': [1024, 512], 'koi-tancho-fin': [256, 256], 'koi-gold': [1024, 512], 'koi-gold-fin': [256, 256], dragon: [2048, 512], 'lotus-bud': [256, 256], 'lotus-half': [512, 512], 'lotus-open': [512, 512], 'pad-jade': [512, 512], 'pad-teal': [512, 512], petal: [128, 128] }, left = Object.keys(files).length;
     Object.keys(files).forEach(function (n) {
-      var im = new Image(); im.onload = function () { if (n === 'koi-body') S.koiArt = im; S.tex[n] = stage.texture(im, files[n][0], files[n][1]); if (!--left) { S.loaded = true; S.draw(); if (ready) ready(); S.fetch(S.turn); } };
+      var im = new Image(); retry(im); im.onload = function () { if (n === 'koi-body') S.koiArt = im; S.tex[n] = stage.texture(im, files[n][0], files[n][1]); if (!--left) { S.loaded = true; S.draw(); if (ready) ready(); S.fetch(S.turn); } };
       im.src = base + n + '.webp';
     });
   }
@@ -192,7 +192,7 @@
   /* pictures for one ending, loaded only when its turn is next */
   Pond.prototype.fetch = function (kind) {
     var S = this, want = ENDINGS[kind].files;
-    Object.keys(want).forEach(function (n) { if (S.tex[n] !== undefined) return; S.tex[n] = null; var im = new Image(); im.onload = function () { S.tex[n] = S.stage.texture(im, want[n][0], want[n][1]); }; im.onerror = function () { delete S.tex[n]; }; im.src = S.base + n + '.webp'; });
+    Object.keys(want).forEach(function (n) { if (S.tex[n] !== undefined) return; S.tex[n] = null; var im = new Image(); im.onload = function () { S.tex[n] = S.stage.texture(im, want[n][0], want[n][1]); }; retry(im, function () { delete S.tex[n]; }); im.src = S.base + n + '.webp'; });
   };
 
   Pond.prototype.resize = function () {
