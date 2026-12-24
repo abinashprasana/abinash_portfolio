@@ -72,16 +72,23 @@
     var top = leap.getBoundingClientRect().top, sky = inSky ? top < vh * 0.95 : top < vh * 0.46;
     if (sky !== inSky) {
       inSky = sky;
-      if (!moving) pond.still(inSky); else if (inSky) { var edge = $('.contact').getBoundingClientRect().right; pond.wall = edge < window.innerWidth * 0.55 ? edge : 0; pond.leap(); } else pond.dive();
+      if (!moving) settle(); else if (inSky) { var edge = $('.contact').getBoundingClientRect().right; pond.wall = edge < window.innerWidth * 0.55 ? edge : 0; pond.leap(); plant(pond.kind); } else pond.dive();
     } else if (!moving && Math.abs(pond.tone - pond.toneTo) > 0.02) { pond.tone = pond.toneTo; pond.gildKoi(); pond.draw(); }
   }
+  /* the contact card wears the plant that belongs with whoever flies: lotus, pine for the crane, paulownia for the phoenix */
+  var PLANTS = ['', 'pine', 'paulownia'], picked = [];
+  function vinePicture(k) {
+    return picked[k] = picked[k] || new Promise(function (done) { if (!PLANTS[k]) return done(''); var im = new Image(); retry(im, function () { done(''); }); im.onload = function () { done(PLANTS[k]); }; im.src = 'assets/vine-' + PLANTS[k] + '.webp'; });
+  }
+  function plant(k) { vinePicture(k).then(function (n) { if (pond.kind === k) root.dataset.plant = n; }); }
+  function settle() { pond.still(inSky); if (inSky) plant(pond.kind); }
   function setMoving(on) {
     moving = on; root.classList.toggle('paused', !on); window.Emblems.move(on); window.Bloom.move(on);
     $('#motion').setAttribute('aria-label', on ? 'Pause animation' : 'Play animation');
-    if (pond) { pond.playing = on; if (!on && pond.loaded && calm.matches) pond.still(inSky); }
+    if (pond) { pond.playing = on; if (!on && pond.loaded && calm.matches) settle(); }
   }
   try {
-    pond = new window.Pond(canvas, 'assets/', function () { pond.dusk = pond.duskTo; if (!moving) pond.still(inSky); else pond.draw(); canvas.classList.add('ready'); });
+    pond = new window.Pond(canvas, 'assets/', function () { pond.dusk = pond.duskTo; if (!moving) settle(); else pond.draw(); canvas.classList.add('ready'); });
   } catch (e) { root.classList.add('no-scene'); }
   setMoving(moving);
   $('#motion').addEventListener('click', function () { setMoving(!moving); });
@@ -99,7 +106,7 @@
     new ResizeObserver(function () {
       var w = canvas.clientWidth, h = canvas.clientHeight; if (w === size[0] && h === size[1]) return;
       var first = !size[0]; size = [w, h]; if (first && w === pond.w && h === pond.h) return;
-      pond.resize(); if (!moving) pond.still(inSky); else pond.draw();
+      pond.resize(); if (!moving) settle(); else pond.draw();
     }).observe(canvas);
   }
   var waiting = false;
@@ -125,12 +132,19 @@
     if (pond) { pond.duskTo = t === 'dusk' ? 1 : 0; if (!moving) { pond.dusk = pond.duskTo; pond.draw(); } }
   }
   setTheme(root.dataset.theme);
+  var turning;
   $('#theme').addEventListener('click', function () {
-    var t = root.dataset.theme === 'dusk' ? 'day' : 'dusk'; setTheme(t); try { localStorage.setItem('ap-v5-theme', t); } catch (e) {}
+    var t = root.dataset.theme === 'dusk' ? 'day' : 'dusk', b = this.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+    if (!moving || !document.startViewTransition) setTheme(t); else { /* the new light spreads from the button */
+      root.style.setProperty('--at', x + 'px ' + y + 'px'); root.style.setProperty('--far', Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 'px'); root.classList.add('turning');
+      var turn = turning = document.startViewTransition(function () { setTheme(t); if (pond) { pond.dusk = pond.duskTo; pond.draw(); } }); turn.ready.catch(function () {}); /* pressed again before it finished */
+      turn.finished.finally(function () { if (turn === turning) root.classList.remove('turning'); });
+    }
+    try { localStorage.setItem('ap-v5-theme', t); } catch (e) {}
   });
 
   /* ---------- Menu ---------- */
-  var burger = $('#burger'), nav = $('#nav');
+  var burger = $('#burger'), nav = $('#nav'); [].forEach.call(nav.querySelectorAll('a'), function (el, i) { el.style.setProperty('--i', i); });
   function menu(open) { root.classList.toggle('menu', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
   burger.addEventListener('click', function () { menu(!root.classList.contains('menu')); });
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
@@ -146,6 +160,7 @@
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
       seen.unobserve(e.target); e.target.classList.add('in');
+      if (pond && e.target.matches('.cert')) vinePicture(pond.turn);
       if (moving && e.target.matches('.stats')) [].forEach.call(e.target.querySelectorAll('dd'), count);
     });
   }, { rootMargin: '0px 0px -8% 0px' });
@@ -163,12 +178,20 @@
   /* ---------- Copy email ---------- */
   var toast = $('#toast'), hide;
   function say(text) { toast.textContent = text; toast.classList.add('show'); clearTimeout(hide); hide = setTimeout(function () { toast.classList.remove('show'); }, 2200); }
-  $('#copy-email').addEventListener('click', function () {
+  var copy = $('#copy-email'), ticked;
+  copy.addEventListener('click', function () {
     var mail = this.dataset.email;
-    (navigator.clipboard ? navigator.clipboard.writeText(mail) : Promise.reject()).then(function () { say('Email copied ✓'); }, function () { say(mail); });
+    (navigator.clipboard ? navigator.clipboard.writeText(mail) : Promise.reject()).then(function () { say('Email copied ✓'); copy.classList.add('copied'); clearTimeout(ticked); ticked = setTimeout(function () { copy.classList.remove('copied'); }, 2200); }, function () { say(mail); });
   });
 
   /* ---------- Small touches ---------- */
+  /* link arrows sit in their own piece, so they can lean the way they point */
+  all('main a').forEach(function (a) {
+    var w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT), n, m, go;
+    while ((n = w.nextNode())) if ((m = /\s*([↗→↓])\s*$/.exec(n.data))) {
+      go = document.createElement('span'); go.className = 'go'; go.dataset.way = m[1]; go.textContent = '\u00a0' + m[1]; n.data = n.data.slice(0, m.index); n.after(go); break;
+    }
+  });
   window.Emblems.arrive = function (lily) { var r = lily.getBoundingClientRect(); if (pond && moving && pond.mode === 'pond') pond.ripple(r.left + r.width / 2, r.top + r.height / 2, 1.3); };
   all('.skills li').forEach(function (li) { li.style.setProperty('--i', [].indexOf.call(li.parentNode.children, li)); });
   var frame = $('.portrait'), belt = $('.marquee');
@@ -223,13 +246,25 @@
     }
   ];
   var box = $('#cert'), at = 0;
+  /* each certificate's border is made of its own flower; it grows in once its two pictures are here */
+  var FLOWERS = ['lotus', 'iris', 'plum', 'chrysanthemum', 'camellia', 'bellflower'], borders = {};
+  function fetchBorder(i) {
+    var k = FLOWERS[(i + FLOWERS.length) % FLOWERS.length], end = k === 'lotus' ? '.webp' : '-' + k + '.webp';
+    return borders[k] = borders[k] || Promise.all(['garland', 'vine'].map(function (n) {
+      return new Promise(function (done) { var im = new Image(); retry(im, done); im.onload = done; im.src = 'assets/' + n + end; });
+    }));
+  }
+  function border(i) {
+    box.classList.add('bare');
+    fetchBorder(i).then(function () { if (i !== at) return; box.dataset.flower = FLOWERS[i]; void box.offsetWidth; box.classList.remove('bare'); fetchBorder(i + 1); fetchBorder(i - 1); });
+  }
   function show(i, step) {
     at = (i + CERTS.length) % CERTS.length; var c = CERTS[at], img = $('#cert-image'), a = box.querySelector('a');
     img.src = c.image; img.alt = c.title; box.querySelector('h3').textContent = c.title; box.querySelector('.sub').textContent = all('.cert-issuer')[at].textContent; box.querySelector('.cert-text').textContent = c.desc;
     a.href = c.verify || c.image; a.textContent = c.verify ? 'Verify certificate ↗' : 'Open full view ↗';
     $('#cert-count').textContent = (at + 1) + ' of ' + CERTS.length;
     if (step) [$('.mat'), $('.cert-info')].forEach(function (el) { el.style.setProperty('--from', step * 16 + 'px'); el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); });
-    window.Bloom.badge($('.badge'), at);
+    window.Bloom.badge($('.badge'), at); border(at);
     if (!box.open) { box.showModal(); box.classList.toggle('grown', window.Bloom.open(at)); } $('.sheet').scrollTop = 0;
   }
   window.Bloom.start(); box.addEventListener('close', function () { window.Bloom.close(at); });

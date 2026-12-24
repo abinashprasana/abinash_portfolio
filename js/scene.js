@@ -90,7 +90,7 @@
     var out = [], i = 0, acc = 0, step = length / (n - 1), seg = 0;
     for (var k = 0; k < n; k++) {
       var want = k * step;
-      while (i < line.length - 1 && acc + (seg = Math.hypot(line[i + 1].x - line[i].x, line[i + 1].y - line[i].y)) < want) { acc += seg; i++; }
+      while (i < line.length - 2 && acc + (seg = Math.hypot(line[i + 1].x - line[i].x, line[i + 1].y - line[i].y)) < want) { acc += seg; i++; }
       var a = line[Math.min(i, line.length - 2)], b = line[Math.min(i + 1, line.length - 1)], l = Math.hypot(b.x - a.x, b.y - a.y) || 1, t = (want - acc) / l;
       out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
     }
@@ -696,12 +696,14 @@ b.drop = (b.drop || 0) + dt;
     var tint = [0, 1].map(function (n) { return E.leaf[n].map(function (v, j) { return mix(ENDINGS[0].leaf[n][j], v, c ? Math.max(sky, S.bird ? ease(S.kind === 2 ? -1 : 0.6, S.kind === 2 ? 0.6 : 1.6, S.bird.t) : 0) : 0); }); }); gl.uniform3fv(S.dloc.ca, tint[0]); gl.uniform3fv(S.dloc.cb, tint[1]); gl.drawArrays(gl.POINTS, 0, count);
   };
 
+  /* while the opening still hides the pond there is nothing to draw */
+  function covered() { var c = document.documentElement.classList; return c.contains('intro') && !c.contains('open'); }
   Pond.prototype.run = function () {
     var S = this, last = 0, slow = 0;
     (function frame(now) {
       requestAnimationFrame(frame);
       var dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
-      if (!S.playing || !S.loaded || document.hidden || S.offscreen) return;
+      if (!S.playing || !S.loaded || document.hidden || S.offscreen || covered()) return;
       /* drop resolution once if this device cannot keep up */
       if (!S.lite) { slow = dt > 0.03 ? slow + 1 : Math.max(0, slow - 0.5); if (slow > 45) { S.lite = true; S.canvas.width = Math.round(S.w * (S.dpr = 1)); S.canvas.height = Math.round(S.h); } }
       S.step(dt); S.draw();

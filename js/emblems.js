@@ -1,4 +1,4 @@
-/* The seven project drawings, cut into parts and moved. Each plays once when you reach it, then rests on
+/* The project and skill drawings, cut into parts and moved. Each plays once when you reach it, then rests on
    its last frame. Hover, focus or a tap plays it again. The plain pictures stay underneath as the fallback. */
 (function () {
   'use strict';
@@ -20,6 +20,15 @@
   function part(pts, f) { /* the point a share f along a line */
     var len = [0], i, d; for (i = 1; i < pts.length; i++) len[i] = len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
     d = clamp(f, 0, 1) * len[len.length - 1]; for (i = 1; i < pts.length - 1 && len[i] < d; i++); var k = (d - len[i - 1]) / (len[i] - len[i - 1] || 1); return [mix(pts[i - 1][0], pts[i][0], k), mix(pts[i - 1][1], pts[i][1], k)];
+  }
+
+  /* one of the pond's koi, swimming along a path: its body bends with the path and its tail beats behind it */
+  function koi(g, img, path, head, size, t, box) {
+    var n = 18, w = img.width / n, step = size / n, high = size * img.height / img.width, i, d, a, b, c;
+    function at(d) { var p = path(head - d), q = path(head - d + 2), l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, s = size * 0.075 * Math.pow(d / size, 1.4) * Math.sin(t * 11 - d / size * 4.6); return [p[0] - (q[1] - p[1]) / l * s, p[1] + (q[0] - p[0]) / l * s]; }
+    g.save(); g.beginPath(); g.rect(box[0], box[1], box[2] - box[0], box[3] - box[1]); g.clip();
+    for (i = 0; i < n; i++) { d = (n - i - 0.5) * step; a = at(d + step / 2); b = at(d - step / 2); c = at(d); g.save(); g.translate(c[0], c[1]); g.rotate(Math.atan2(b[1] - a[1], b[0] - a[0])); g.drawImage(img, i * w, 0, w, img.height, -step / 2 - 0.4, -high / 2, step + 0.8, high); g.restore(); }
+    g.restore();
   }
 
   var SCENES = {
@@ -135,6 +144,63 @@
       var s = Math.max(0, t - 0.2), d = Math.exp(-s * 0.85) * (1 - ease(3.8, 4.8, t)), a = 0.24 * d * Math.sin(s * 5.4), late = Math.max(0, s - 0.22), b = 0.32 * Math.exp(-late * 0.8) * (1 - ease(3.8, 4.8, t)) * Math.sin(late * 5.4) * ease(0, 0.5, late);
       [0.5, 1.08, 1.66, 2.25].forEach(function (w, i) { var k = (t - w) / 1.7; if (k <= 0 || k >= 1) return; g.strokeStyle = 'rgba(255, 214, 104, ' + (1 - k) * (0.95 - i * 0.13) + ')'; g.lineWidth = 5 * (1 - k) + 1; g.beginPath(); g.arc(162, 224, 118 + 112 * out(0, 1, k), 0, TAU); g.stroke(); });
       put(g, P[2], 353, 284, { turn: b }); put(g, P[1], 206, 62, { turn: a }); put(g, P[0], 0, 0);
+    } },
+
+    /* ---------- the four skills: ink-blue water in a wooden frame, and a koi from the pond does the work ---------- */
+    /* it swims under the beads, and each rod is counted as it passes */
+    abacus: { files: ['abacus', 'soroban-bead', 'koi-white'], time: 3.8, draw: function (g, P, t) {
+      function at(x, y) { g.drawImage(P[1], 10 + (x - 104) * 0.7836 - 22.7, 85 + (y - 292) * 0.7836 - 14.9, 45.4, 29.8); }
+      var head = 30 + (t - 0.1) * 168, i;
+      g.drawImage(P[0], 0, 0, 440, 440);
+      if (head < 560) { koi(g, P[2], function (u) { return [u, 210 + 9 * Math.sin(u / 44)]; }, head, 146, t, [44, 191, 395, 334]);
+        g.save(); g.beginPath(); for (i = 0; i < 7; i++) g.rect(64.2 + 50.56 * i, 191, 8.6, 143); g.clip(); g.drawImage(P[0], 0, 0, 440, 440); g.restore(); }
+      [2, 7, 1, 8, 3, 6, 4].forEach(function (n, i) {
+        var x = 178.7 + 64.52 * i, s = 0.42 + i * 0.301, j; at(x, 382 - 33 * (n > 4 ? 1 - out(s, s + 0.35, t) : 1));
+        for (j = 0; j < 4; j++) at(x, 491.6 + 33.4 * j - (j < n % 5 ? 50 * out(s + 0.15 + 0.07 * j, s + 0.5 + 0.07 * j, t) : 0));
+      });
+    } },
+
+    /* signals flicker across the network, then the koi swims the one route that stays lit */
+    network: { files: ['net-frame', 'net-node', 'koi-red'], time: 4.2, draw: function (g, P, t) {
+      var X = [98, 180, 262, 344], N = [3, 4, 4, 2], way = [1, 2, 1, 0], head = 58 + (t - 1.1) * 168, a, b, l;
+      function y(l, n) { return 200 + (n - (N[l] - 1) / 2) * 52; }
+      function line(x) { for (var l = 0; l < 2 && x > X[l + 1]; l++); var k = (x - X[l]) / 82; return x < X[0] ? y(0, way[0]) : x > X[3] ? y(3, way[3]) : mix(y(l, way[l]), y(l + 1, way[l + 1]), k); }
+      g.drawImage(P[0], 0, 0, 440, 440); g.lineCap = g.lineJoin = 'round'; g.strokeStyle = 'rgba(156, 206, 190, .42)'; g.lineWidth = 1.7;
+      for (l = 0; l < 3; l++) for (a = 0; a < N[l]; a++) for (b = 0; b < N[l + 1]; b++) { g.beginPath(); g.moveTo(X[l], y(l, a)); g.lineTo(X[l + 1], y(l + 1, b)); g.stroke(); }
+      if (head > X[0]) [['rgba(255, 207, 77, .3)', 9], ['#ffcf4d', 3.6]].forEach(function (s) { g.strokeStyle = s[0]; g.lineWidth = s[1]; g.beginPath(); for (l = 0; l < 4; l++) if (X[l] <= head) g.lineTo(X[l], y(l, way[l])); if (head < X[3]) g.lineTo(head, line(head)); g.stroke(); });
+      for (l = 0; l < 3; l++) { var k = (t - 0.2 - l * 0.5) / 0.5; if (k <= 0 || k >= 1) continue;
+        for (a = 0; a < N[l]; a++) for (b = 0; b < N[l + 1]; b++) { if ((a * 2 + b + l) % 3) continue; var px = mix(X[l], X[l + 1], k), py = mix(y(l, a), y(l + 1, b), k); glow(g, px, py, 11, '255, 170, 130', 0.8); g.fillStyle = '#fff1d6'; g.beginPath(); g.arc(px, py, 3.2, 0, TAU); g.fill(); } }
+      if (t > 1 && head < 525) koi(g, P[2], function (u) { return [u, (line(u - 26) + line(u - 13) + line(u) + line(u + 13) + line(u + 26)) / 5]; }, head, 128, t, [58, 81, 382, 319]);
+      for (l = 0; l < 4; l++) for (a = 0; a < N[l]; a++) {
+        var h = t - 0.2 - l * 0.5, hit = h > 0 ? Math.exp(-h * 4) : 0, on = way[l] === a ? ease(X[l] - 20, X[l] + 24, head) : 0, r = 17 * (1 + 0.14 * hit + 0.1 * on);
+        if (hit > 0.03 || on) glow(g, X[l], y(l, a), 34, '255, 214, 110', Math.max(hit * 0.8, on * 0.7)); g.drawImage(P[1], X[l] - r, y(l, a) - r, r * 2, r * 2);
+      }
+    } },
+
+    /* the koi swims to and fro, and leaves lines of code behind it */
+    laptop: { files: ['laptop', 'koi-gold'], time: 5.2, draw: function (g, P, t) {
+      var ROWS = [[0, 40, 'c', 62, 'p'], [16, 30, 'g', 48, 'j', 26, 'p'], [32, 56, 'p', 34, 'c'], [32, 28, 'g', 60, 'j'], [16, 44, 'c', 30, 'p'], [0, 22, 'g']], INK = { c: '#ff9b7d', g: '#ffcf4d', j: '#8fd6b8', p: '#f6ecd6' }, LANE = [109, 158, 207], turn = 390, head = (t - 0.2) * 285, k = ease(4.2, 5, t), x, i;
+      function wrote(n, x) { var p = Math.floor(n / 2), v = head - p * turn - 88; return p === 1 ? x > 372 - v : x < 68 + v; }
+      g.drawImage(P[0], 0, 0, 440, 440); g.lineCap = 'round'; g.lineWidth = 7.5;
+      ROWS.forEach(function (r, n) { x = 98 + r[0]; for (i = 1; i < r.length; i += 2) { var a = null, b = null; for (var q = x + 4; q <= x + r[i] - 4; q += 2) if (wrote(n, q)) { if (a === null) a = q; b = q; } if (a !== null) { g.strokeStyle = INK[r[i + 1]]; g.beginPath(); g.moveTo(a, 97 + n * 24.5); g.lineTo(b + 0.1, 97 + n * 24.5); g.stroke(); } x += r[i] + 7; } });
+      if (t > 4.4) { g.fillStyle = '#f6ecd6'; g.fillRect(126, 212, 3.4, 15); }
+      if (k) { g.strokeStyle = '#ffcf4d'; g.lineWidth = 7; g.lineJoin = 'round'; g.setLineDash([60, 120]); g.lineDashOffset = 65 - 60 * k;
+        [[[286, 184], [268, 199], [286, 214]], [[312, 178], [300, 220]], [[326, 184], [344, 199], [326, 214]]].forEach(function (s) { g.beginPath(); s.forEach(function (p) { g.lineTo(p[0], p[1]); }); g.stroke(); }); g.setLineDash([]); }
+      if (head > 0 && head < turn * 3 + 20) { var lane = Math.min(2, Math.floor(head / turn)); koi(g, P[1], function (u) { var v = u - lane * turn; return [lane === 1 ? 372 - v : 68 + v, LANE[lane] + 7 * Math.sin(v / 42)]; }, head, 112, t, [82, 75, 358, 245]); }
+    } },
+
+    /* the koi draws the heartbeat out behind it, and the heart answers each beat */
+    monitor: { files: ['monitor', 'koi-red'], time: 5, draw: function (g, P, t) {
+      var A = 44, W = 326, BEAT = [74, 168, 262], head = (t - 0.2) * 168, tail = clamp(head - 118, 0, W), again = (t - 3) / 1.7 * W, pulse = 0, x;
+      function wave(x) { var v = 0; BEAT.forEach(function (b) { var d = x - b; v += 7 * Math.exp(-Math.pow((d + 26) / 7, 2)) - 9 * Math.exp(-Math.pow((d + 8) / 3.4, 2)) + 66 * Math.exp(-Math.pow(d / 4.2, 2)) - 24 * Math.exp(-Math.pow((d - 9) / 3.8, 2)) + 11 * Math.exp(-Math.pow((d - 32) / 9, 2)); }); return 240 - v; }
+      BEAT.forEach(function (b) { [head - 118, again].forEach(function (h) { var d = (h - b) / 168; if (d > 0 && (h !== again || again < W * 1.4)) pulse = Math.max(pulse, Math.exp(-d * 6)); }); });
+      g.drawImage(P[0], 0, 0, 440, 440); g.lineJoin = g.lineCap = 'round';
+      if (tail > 1) [['rgba(143, 214, 184, .28)', 10], ['#9fe3c6', 4]].forEach(function (s) { g.strokeStyle = s[0]; g.lineWidth = s[1]; g.beginPath(); for (x = 0; x <= tail; x += 1.5) g.lineTo(A + x, wave(x)); g.stroke(); });
+      if (again > 0 && again < W) { glow(g, A + again, wave(again), 16, '255, 241, 214', 0.9); g.fillStyle = '#fff6e2'; g.beginPath(); g.arc(A + again, wave(again), 4, 0, TAU); g.fill(); }
+      if (head > 0 && head < W + 165) koi(g, P[1], function (u) { return [A - 6 + u, 236 + 8 * Math.sin(u / 46)]; }, head, 136, t, [33, 72, 379, 291]);
+      if (pulse > 0.03) glow(g, 84, 122, 46, '255, 130, 105', 0.55 * pulse);
+      g.save(); g.translate(84, 122); g.scale(1 + 0.2 * pulse, 1 + 0.2 * pulse); g.fillStyle = '#f0705a'; g.strokeStyle = '#ffd9c9'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 21); g.bezierCurveTo(-36, -4, -20, -29, 0, -11); g.bezierCurveTo(20, -29, 36, -4, 0, 21); g.fill(); g.stroke(); g.restore();
+      g.lineWidth = 7; [[84, '#f6ecd6'], [58, '#ffcf4d'], [72, 'rgba(246, 236, 214, .6)']].forEach(function (r, i) { g.strokeStyle = r[1]; g.beginPath(); g.moveTo(130, 104 + i * 18); g.lineTo(130 + r[0], 104 + i * 18); g.stroke(); });
     } }
   };
 
@@ -149,7 +215,7 @@
   };
   Item.prototype.paint = function () {
     var c = this.canvas, b = this.back || (this.back = document.createElement('canvas')), px = Math.round(Math.min(1120, (c.clientWidth || 280) * Math.min(2, window.devicePixelRatio || 1))), g = b.getContext('2d'), top = c.getContext('2d');
-    if (c.width !== px) c.width = c.height = b.width = b.height = px; g.setTransform(px / SIZE, 0, 0, px / SIZE, 0, 0); g.clearRect(0, 0, SIZE, SIZE); g.translate(PAD, PAD);
+    if (c.height !== px) c.width = c.height = b.width = b.height = px; g.setTransform(px / SIZE, 0, 0, px / SIZE, 0, 0); g.clearRect(0, 0, SIZE, SIZE); g.translate(PAD, PAD);
     this.scene.draw(g, this.parts, this.t, this.mem);
     /* its shadow on the lily pad is drawn in, so a resting drawing costs nothing to scroll */
     g = top; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, px, px); g.shadowColor = 'rgba(4, 34, 34, .5)'; g.shadowBlur = px * 0.032; g.shadowOffsetY = px * 0.028; g.drawImage(b, 0, 0); g.shadowColor = 'transparent';
@@ -168,11 +234,19 @@
   Item.prototype.end = function () { this.state = 'done'; this.old = null; this.t = this.scene.time; if (this.ready) this.paint(); this.after.splice(0).forEach(function (f) { f(); }); };
 
   var near = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { near.unobserve(e.target); e.target.item.load(); } }); }, { rootMargin: '900px 0px' });
+  /* the skills arrive together, so they start one after another, each once its pictures are in */
+  var line = [], timer;
+  function inTurn(S) { if (line.indexOf(S) < 0) line.push(S); if (!timer) next(); }
+  function next() {
+    line = line.filter(function (S) { var r = S.img.parentNode.getBoundingClientRect(); return S.state === 'wait' && r.bottom > 0 && r.top < innerHeight; });
+    var S = line.filter(function (S) { return S.ready; })[0]; if (S) { line.splice(line.indexOf(S), 1); S.play(); }
+    timer = S || line.length ? setTimeout(next, S ? 1400 : 150) : 0;
+  }
   var arrive = new IntersectionObserver(function (es) { es.forEach(function (e) {
-    var S = e.target.item; if (e.intersectionRatio > 0.6 && S.state === 'wait') { if (window.Emblems.arrive) window.Emblems.arrive(e.target); S.play(); } else if (!e.isIntersecting) { S.wanted = false; if (S.state === 'play') S.end(); }
+    var S = e.target.item; if (e.intersectionRatio > 0.6 && S.state === 'wait') { if (e.target.matches('.craft')) return inTurn(S); if (window.Emblems.arrive) window.Emblems.arrive(e.target); S.play(); } else if (!e.isIntersecting) { S.wanted = false; if (S.state === 'play') S.end(); }
   }); }, { threshold: [0, 0.62] });
   [].forEach.call(document.querySelectorAll('.emblem'), function (img) {
-    var S = new Item(img), lily = img.parentNode, card = img.closest('.project'); if (!S.scene) return; items.push(S); lily.item = S; near.observe(lily); arrive.observe(lily);
+    var S = new Item(img), lily = img.parentNode, card = img.closest('.project, .skills .panel'); if (!S.scene) return; items.push(S); lily.item = S; near.observe(lily); arrive.observe(lily);
     function again() { if (S.state === 'done') S.play(); }
     card.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') again(); }); card.addEventListener('focusin', again); lily.addEventListener('click', again);
   });
