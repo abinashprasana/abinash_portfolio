@@ -93,7 +93,7 @@
         <div class="panel">
           <p class="sub">Clinical NLP / RAG</p>
           <h3>Clinical Evidence Assistant, grounded Q&amp;A on discharge notes</h3>
-          <p>Answers questions about hospital discharge notes and refuses when the notes do not support an answer. I developed it with de-identified MIMIC-IV notes and tested it on fabricated ones, so no patient text is published. On 40 unseen questions, correct answers rose from 34% to 69% after I rebuilt the retrieval and checking steps. The public demo uses a different model and scored 52%.</p>
+          <p>Answers questions about hospital discharge notes and refuses when the notes do not support an answer. I developed it with de-identified MIMIC-IV notes and tested it on fabricated ones, so no patient text is published. Every sentence of an answer links to the line it came from. In a new set of 40 questions, 23 had an answer in the notes: the public demo got 21 of them right, and the smaller local model got 10.</p>
           <ul class="tags"><li>Python</li><li>LangGraph</li><li>FAISS</li><li>Flan-T5</li><li>Flask</li><li>RAG</li></ul>
           <p class="links"><a class="btn small" href="https://clinical-rag-mimic-ecvl.vercel.app/" target="_blank" rel="noopener" aria-label="Live demo: Clinical Evidence Assistant">Live demo &#8599;</a><a class="text-link" href="https://github.com/abinashprasana/clinical-rag-mimic" target="_blank" rel="noopener" aria-label="GitHub: Clinical Evidence Assistant">GitHub &#8599;</a></p>
         </div>
@@ -133,8 +133,8 @@
         <div class="panel">
           <p class="sub">Explainable ML / agents</p>
           <h3>Atlantic Ledger, governed churn intelligence</h3>
-          <p>A churn model for retail banking on synthetic Irish data, set against the KBC Bank Ireland and Ulster Bank market exits. XGBoost reaches 0.824 ROC-AUC, and SHAP and DiCE show why a customer is flagged. A retention agent suggests an action, then a fixed rule gate approves it or refuses it and names the rule that failed. In an offline red-team test of 30 attacks, none caused an unsafe outcome with the gate on, and 25 did with it off.</p>
-          <ul class="tags"><li>Python</li><li>XGBoost</li><li>SMOTEENN</li><li>SHAP</li><li>DiCE</li><li>Groq</li><li>Gemini</li><li>Streamlit</li><li>Next.js</li></ul>
+          <p>A churn model for retail banking on synthetic Irish data, set against the KBC Bank Ireland and Ulster Bank market exits. XGBoost reaches 0.874 ROC-AUC, and SHAP and DiCE show why a customer is flagged. A retention agent suggests an action, then a fixed rule gate approves it or refuses it and names the rule that failed. In an offline red-team test of 43 attacks, none caused an unsafe outcome with the gate on, and 37 did with it off.</p>
+          <ul class="tags"><li>Python</li><li>XGBoost</li><li>SHAP</li><li>DiCE</li><li>Groq</li><li>Gemini</li><li>Streamlit</li><li>Next.js</li></ul>
           <p class="links"><a class="btn small" href="https://irish-banking-churn.vercel.app/" target="_blank" rel="noopener" aria-label="Live demo: Atlantic Ledger">Live demo &#8599;</a><a class="text-link" href="https://github.com/abinashprasana/irish-banking-churn" target="_blank" rel="noopener" aria-label="GitHub: Atlantic Ledger">GitHub &#8599;</a></p>
         </div>
       </article>
@@ -143,7 +143,7 @@
         <div class="panel">
           <p class="sub">Classification / IT operations</p>
           <h3>KAIROS, incident SLA breach risk scored early</h3>
-          <p>Ranks open IT incidents by their risk of missing the agreed deadline, using only what is known at that moment. I worked with 23,102 ServiceNow incidents and split them by time. On a fixed group of 478 test incidents, AUC rose from 0.619 after one event to 0.887 after eight. The first version scored 0.9674 because it used details recorded only after a ticket closed.</p>
+          <p>Ranks open IT incidents by their risk of missing the agreed deadline, using only what is known at that moment. I worked with 22,828 ServiceNow incidents and split them by time. In the test period the model reaches 0.782 AUC at a ticket's first event. On the 478 longest tickets, AUC rises from 0.589 after one event to 0.882 after eight. The first version scored 0.967 because it used details recorded only after a ticket closed.</p>
           <ul class="tags"><li>Python</li><li>scikit-learn</li><li>XGBoost</li><li>Conformal</li><li>Next.js</li></ul>
           <p class="links"><a class="btn small" href="https://web-azx5.vercel.app/" target="_blank" rel="noopener" aria-label="Live demo: KAIROS">Live demo &#8599;</a><a class="text-link" href="https://github.com/abinashprasana/riskradar-it-incident-sla-risk" target="_blank" rel="noopener" aria-label="GitHub: KAIROS">GitHub &#8599;</a></p>
         </div>

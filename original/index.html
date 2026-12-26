@@ -290,7 +290,7 @@
         </div>
         <div class="pc-main">
           <h3>Clinical Evidence Assistant, grounded Q&amp;A on discharge notes</h3>
-          <p>Answers questions about hospital discharge notes and refuses when the notes do not support an answer. I developed it with de-identified MIMIC-IV notes and tested it on fabricated ones, so no patient text is published. On 40 unseen questions, correct answers rose from 34% to 69% after I rebuilt the retrieval and checking steps. The public demo uses a different model and scored 52%.</p>
+          <p>Answers questions about hospital discharge notes and refuses when the notes do not support an answer. I developed it with de-identified MIMIC-IV notes and tested it on fabricated ones, so no patient text is published. Every sentence of an answer links to the line it came from. In a new set of 40 questions, 23 had an answer in the notes: the public demo got 21 of them right, and the smaller local model got 10.</p>
           <div class="pc-tags"><span>Python</span><span>LangGraph</span><span>FAISS</span><span>Flan-T5</span><span>Flask</span><span>RAG</span></div>
         </div>
       </div>
@@ -350,8 +350,8 @@
         </div>
         <div class="pc-main">
           <h3>Atlantic Ledger, governed churn intelligence</h3>
-          <p>A churn model for retail banking on synthetic Irish data, set against the KBC Bank Ireland and Ulster Bank market exits. XGBoost reaches 0.824 ROC-AUC, and SHAP and DiCE show why a customer is flagged. A retention agent suggests an action, then a fixed rule gate approves it or refuses it and names the rule that failed. In an offline red-team test of 30 attacks, none caused an unsafe outcome with the gate on, and 25 did with it off.</p>
-          <div class="pc-tags"><span>Python</span><span>XGBoost</span><span>SMOTEENN</span><span>SHAP</span><span>DiCE</span><span>Groq</span><span>Gemini</span><span>Streamlit</span><span>Next.js</span></div>
+          <p>A churn model for retail banking on synthetic Irish data, set against the KBC Bank Ireland and Ulster Bank market exits. XGBoost reaches 0.874 ROC-AUC, and SHAP and DiCE show why a customer is flagged. A retention agent suggests an action, then a fixed rule gate approves it or refuses it and names the rule that failed. In an offline red-team test of 43 attacks, none caused an unsafe outcome with the gate on, and 37 did with it off.</p>
+          <div class="pc-tags"><span>Python</span><span>XGBoost</span><span>SHAP</span><span>DiCE</span><span>Groq</span><span>Gemini</span><span>Streamlit</span><span>Next.js</span></div>
         </div>
       </div>
 
@@ -365,7 +365,7 @@
         </div>
         <div class="pc-main">
           <h3>KAIROS, incident SLA breach risk scored early</h3>
-          <p>Ranks open IT incidents by their risk of missing the agreed deadline, using only what is known at that moment. I worked with 23,102 ServiceNow incidents and split them by time. On a fixed group of 478 test incidents, AUC rose from 0.619 after one event to 0.887 after eight. The first version scored 0.9674 because it used details recorded only after a ticket closed.</p>
+          <p>Ranks open IT incidents by their risk of missing the agreed deadline, using only what is known at that moment. I worked with 22,828 ServiceNow incidents and split them by time. In the test period the model reaches 0.782 AUC at a ticket's first event. On the 478 longest tickets, AUC rises from 0.589 after one event to 0.882 after eight. The first version scored 0.967 because it used details recorded only after a ticket closed.</p>
           <div class="pc-tags"><span>Python</span><span>scikit-learn</span><span>XGBoost</span><span>Conformal</span><span>Next.js</span></div>
         </div>
       </div>
