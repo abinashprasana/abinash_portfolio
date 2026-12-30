@@ -18,6 +18,7 @@ Then open the address it prints. Use a local server, because browsers block the 
 
 - `index.html`: page structure and text
 - `css/style.css`: colours, layout and patterns
+- `js/intro.js`: the opening animation
 - `js/scene.js`: water, koi, and the dragon, crane and phoenix
 - `js/ribbon.js`: bends a painting along a moving line
 - `js/emblems.js`: project animations
